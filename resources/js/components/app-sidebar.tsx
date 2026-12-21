@@ -7,6 +7,9 @@ import {
     LayoutGrid,
     Shield,
     Users,
+    Clock,
+    Wallet,
+    ReceiptText,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -27,6 +30,10 @@ import { index as accessControlIndex } from '@/routes/access-control';
 import { index as approvalsIndex } from '@/routes/approvals';
 import { index as departmentsIndex } from '@/routes/departments';
 import { index as employeesIndex } from '@/routes/employees';
+import { index as attendanceIndex } from '@/routes/attendance';
+import { index as compensationIndex } from '@/routes/compensation';
+import { index as payrollIndex } from '@/routes/payroll';
+import { index as payslipsIndex } from '@/routes/payslips';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
@@ -63,6 +70,22 @@ export function AppSidebar() {
         ...(canAny(['employees.view'])
             ? [{ title: 'Employees', href: employeesIndex(), icon: Users }]
             : []),
+        ...(canAny(['attendance.view'])
+            ? [{ title: 'Attendance', href: attendanceIndex(), icon: Clock }]
+            : []),
+        ...(canAny(['compensation.view'])
+            ? [
+                  {
+                      title: 'Compensation',
+                      href: compensationIndex(),
+                      icon: Wallet,
+                  },
+              ]
+            : []),
+        ...(canAny(['payroll.view'])
+            ? [{ title: 'Payroll', href: payrollIndex(), icon: ReceiptText }]
+            : []),
+        { title: 'My payslips', href: payslipsIndex(), icon: ReceiptText },
         ...(canAny(['approvals.view', 'approvals.create'])
             ? [
                   {

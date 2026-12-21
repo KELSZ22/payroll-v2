@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
             Route::middleware('web')->group(base_path('app/Features/AccessControl/routes.php'));
             Route::middleware('web')->group(base_path('app/Features/Departments/routes.php'));
             Route::middleware('web')->group(base_path('app/Features/Employees/routes.php'));
+            Route::middleware('web')->group(base_path('app/Features/Attendance/routes.php'));
+            Route::middleware('web')->group(base_path('app/Features/Compensation/routes.php'));
+            Route::middleware('web')->group(base_path('app/Features/Payroll/routes.php'));
             Route::middleware('web')->group(base_path('app/Features/Approvals/routes.php'));
         },
     )

@@ -11,6 +11,7 @@ use App\Features\Approvals\Models\ApprovalWorkflowVersion;
 use App\Features\Approvals\Notifications\ApprovalPendingNotification;
 use App\Features\AuditLogs\Services\AuditLogger;
 use App\Features\Departments\Models\Department;
+use App\Features\Payroll\Services\PayrollApprovalGuard;
 use App\Models\User;
 use App\Shared\Enums\ApprovalCompletionRule;
 use App\Shared\Enums\ApprovalDecisionType;
@@ -28,6 +29,7 @@ class ApprovalEngine
         private ApprovalConditionEvaluator $conditions,
         private ApproverResolver $approverResolver,
         private AuditLogger $auditLogger,
+        private PayrollApprovalGuard $payrollGuard,
     ) {}
 
     /**
@@ -399,6 +401,8 @@ class ApprovalEngine
 
     private function assertCanDecide(User $actor, ApprovalRequest $request, ApprovalRequestStep $step): void
     {
+        $this->payrollGuard->ensureCanDecide($actor, $request, $step);
+
         if ($step->required_permission !== null && ! $actor->can($step->required_permission)) {
             throw ValidationException::withMessages([
                 'request' => 'You do not have the permission required for this approval step.',
