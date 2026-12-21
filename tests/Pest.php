@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\User;
+use Database\Seeders\AccessControlSeeder;
+use Database\Seeders\DepartmentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,7 +47,18 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function seedAccessControl(): void
 {
-    // ..
+    test()->seed([
+        AccessControlSeeder::class,
+        DepartmentSeeder::class,
+    ]);
+}
+
+function userWithRole(string $role, array $attributes = []): User
+{
+    $user = User::factory()->create($attributes);
+    $user->assignRole($role);
+
+    return $user;
 }
