@@ -1,0 +1,6 @@
+[install]
+ignoreScripts = true
+
+[run]
+# Force `node` shebangs and script calls onto Bun so this project does not need Node.js.
+bun = true
