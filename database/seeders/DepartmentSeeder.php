@@ -77,6 +77,7 @@ class DepartmentSeeder extends Seeder
                     'parent_id' => $parent?->id,
                     'name' => $name,
                     'status' => DepartmentStatus::Active,
+                    'requires_payroll_approval' => true,
                     'depth' => $depth,
                     'path' => $parentPath,
                     'sort_order' => $sort++,

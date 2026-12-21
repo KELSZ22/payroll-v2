@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             AccessControlSeeder::class,
             DepartmentSeeder::class,
+            EmployeeSeeder::class,
         ]);
 
         $admin = User::query()->firstOrCreate(

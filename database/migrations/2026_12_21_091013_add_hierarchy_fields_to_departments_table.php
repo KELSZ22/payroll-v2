@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('departments', function (Blueprint $table) {
+            $table->dropForeign(['parent_id']);
+            $table->foreign('parent_id')->references('id')->on('departments')->restrictOnDelete();
+            $table->text('description')->nullable()->after('code');
+            $table->boolean('requires_payroll_approval')->default(true)->after('status');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::table('departments', function (Blueprint $table) {
+            $table->dropForeign(['parent_id']);
+            $table->foreign('parent_id')->references('id')->on('departments')->nullOnDelete();
+            $table->dropColumn(['description', 'requires_payroll_approval']);
+        });
+    }
+};

@@ -25,7 +25,9 @@ class DepartmentFactory extends Factory
             'parent_id' => null,
             'name' => $name,
             'code' => Str::upper(Str::substr(Str::slug($name, ''), 0, 8)).fake()->unique()->numerify('##'),
+            'description' => null,
             'status' => DepartmentStatus::Active,
+            'requires_payroll_approval' => true,
             'depth' => 0,
             'path' => '',
             'sort_order' => 0,
@@ -63,6 +65,13 @@ class DepartmentFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'status' => DepartmentStatus::Archived,
             'archived_at' => now(),
+        ]);
+    }
+
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'status' => DepartmentStatus::Inactive,
         ]);
     }
 }

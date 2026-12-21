@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
         then: function (): void {
             Route::middleware('web')->group(base_path('app/Features/AccessControl/routes.php'));
+            Route::middleware('web')->group(base_path('app/Features/Departments/routes.php'));
         },
     )
     ->withMiddleware(function (Middleware $middleware): void {

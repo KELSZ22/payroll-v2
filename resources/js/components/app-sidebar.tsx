@@ -1,5 +1,11 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid, Shield } from 'lucide-react';
+import {
+    BookOpen,
+    Building2,
+    FolderGit2,
+    LayoutGrid,
+    Shield,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -16,6 +22,7 @@ import {
 import { usePermissions } from '@/hooks/use-permissions';
 import { dashboard } from '@/routes';
 import { index as accessControlIndex } from '@/routes/access-control';
+import { index as departmentsIndex } from '@/routes/departments';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
@@ -40,6 +47,15 @@ export function AppSidebar() {
             href: dashboard(),
             icon: LayoutGrid,
         },
+        ...(canAny(['departments.view'])
+            ? [
+                  {
+                      title: 'Departments',
+                      href: departmentsIndex(),
+                      icon: Building2,
+                  },
+              ]
+            : []),
         ...(canAny(['roles.view', 'permissions.view'])
             ? [
                   {

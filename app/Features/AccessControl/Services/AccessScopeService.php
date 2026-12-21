@@ -6,6 +6,7 @@ use App\Features\AccessControl\Models\AccessScopeAssignment;
 use App\Features\Departments\Models\Department;
 use App\Models\User;
 use App\Shared\Enums\AccessScopeType;
+use App\Shared\Support\PermissionCatalog;
 use Illuminate\Support\Collection;
 
 class AccessScopeService
@@ -23,11 +24,11 @@ class AccessScopeService
     {
         $assignment = $this->currentAssignment($user);
 
-        if ($assignment === null) {
-            return AccessScopeType::OwnRecords;
+        if ($assignment !== null) {
+            return $assignment->scope_type;
         }
 
-        return $assignment->scope_type;
+        return $this->defaultScopeType($user);
     }
 
     public function canAccessDepartment(User $user, Department $department): bool
@@ -49,7 +50,7 @@ class AccessScopeService
     public function departmentIdsFor(User $user): ?array
     {
         $assignment = $this->currentAssignment($user);
-        $scope = $assignment === null ? AccessScopeType::OwnRecords : $assignment->scope_type;
+        $scope = $assignment === null ? $this->defaultScopeType($user) : $assignment->scope_type;
 
         return match ($scope) {
             AccessScopeType::AllDepartments => null,
@@ -117,5 +118,41 @@ class AccessScopeService
         }
 
         return $query->get();
+    }
+
+    private function defaultScopeType(User $user): AccessScopeType
+    {
+        $roleScopes = PermissionCatalog::roleScopes();
+        $matched = [];
+
+        foreach ($user->getRoleNames() as $roleName) {
+            $scope = $roleScopes[(string) $roleName] ?? null;
+
+            if ($scope instanceof AccessScopeType) {
+                $matched[] = $scope;
+            }
+        }
+
+        if ($matched === []) {
+            return AccessScopeType::OwnRecords;
+        }
+
+        usort(
+            $matched,
+            fn (AccessScopeType $left, AccessScopeType $right): int => $this->scopeRank($right) <=> $this->scopeRank($left),
+        );
+
+        return $matched[0];
+    }
+
+    private function scopeRank(AccessScopeType $scope): int
+    {
+        return match ($scope) {
+            AccessScopeType::AllDepartments => 5,
+            AccessScopeType::AssignedAndDescendants => 4,
+            AccessScopeType::AssignedDepartments, AccessScopeType::SpecificDepartments => 3,
+            AccessScopeType::OwnTeam => 2,
+            AccessScopeType::OwnRecords => 1,
+        };
     }
 }
