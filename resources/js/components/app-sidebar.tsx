@@ -6,6 +6,7 @@ import {
     FolderGit2,
     LayoutGrid,
     Shield,
+    Users,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
@@ -25,6 +26,7 @@ import { dashboard } from '@/routes';
 import { index as accessControlIndex } from '@/routes/access-control';
 import { index as approvalsIndex } from '@/routes/approvals';
 import { index as departmentsIndex } from '@/routes/departments';
+import { index as employeesIndex } from '@/routes/employees';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
@@ -57,6 +59,9 @@ export function AppSidebar() {
                       icon: Building2,
                   },
               ]
+            : []),
+        ...(canAny(['employees.view'])
+            ? [{ title: 'Employees', href: employeesIndex(), icon: Users }]
             : []),
         ...(canAny(['approvals.view', 'approvals.create'])
             ? [

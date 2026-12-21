@@ -13,6 +13,7 @@ use App\Features\Departments\Requests\StoreDepartmentRequest;
 use App\Features\Departments\Requests\UpdateDepartmentRequest;
 use App\Features\Departments\Services\DepartmentQueryService;
 use App\Features\Employees\Models\Employee;
+use App\Features\Employees\Services\EmployeeQueryService;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Shared\Enums\DepartmentAssignmentType;
@@ -90,7 +91,7 @@ class DepartmentController extends Controller
         return to_route('departments.show', $department);
     }
 
-    public function show(Request $request, Department $department, DepartmentQueryService $departments): Response
+    public function show(Request $request, Department $department, DepartmentQueryService $departments, EmployeeQueryService $employees): Response
     {
         $this->authorize('view', $department);
 
@@ -187,7 +188,7 @@ class DepartmentController extends Controller
                 ])->values(),
             ],
             'users' => User::query()->orderBy('name')->get(['id', 'name', 'email']),
-            'employees' => Employee::query()->orderBy('last_name')->orderBy('first_name')->get()->map(fn (Employee $employee): array => [
+            'employees' => $employees->visible($user)->orderBy('last_name')->orderBy('first_name')->get()->map(fn (Employee $employee): array => [
                 'id' => $employee->id,
                 'name' => $employee->full_name,
                 'employee_number' => $employee->employee_number,

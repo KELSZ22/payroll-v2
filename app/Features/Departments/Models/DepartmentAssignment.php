@@ -70,7 +70,7 @@ class DepartmentAssignment extends Model
         return $query
             ->whereDate('starts_on', '<=', now())
             ->where(function (Builder $query): void {
-                $query->whereNull('ends_on')->orWhereDate('ends_on', '>=', now());
+                $query->whereNull('ends_on')->orWhereDate('ends_on', '>', now());
             });
     }
 }

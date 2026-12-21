@@ -26,10 +26,14 @@ use Illuminate\Support\Carbon;
  * @property string $email
  * @property EmployeeStatus $status
  * @property Carbon|null $hired_on
+ * @property string|null $phone
+ * @property string|null $job_title
+ * @property string|null $employment_type
+ * @property Carbon|null $ended_on
  * @property Carbon|null $archived_at
  * @property-read string $full_name
  */
-#[Fillable(['user_id', 'employee_number', 'first_name', 'last_name', 'email', 'status', 'hired_on', 'archived_at'])]
+#[Fillable(['user_id', 'employee_number', 'first_name', 'last_name', 'email', 'status', 'hired_on', 'archived_at', 'phone', 'job_title', 'employment_type', 'ended_on'])]
 class Employee extends Model
 {
     /** @use HasFactory<EmployeeFactory> */
@@ -43,6 +47,7 @@ class Employee extends Model
         return [
             'status' => EmployeeStatus::class,
             'hired_on' => 'date',
+            'ended_on' => 'date',
             'archived_at' => 'datetime',
         ];
     }
@@ -92,6 +97,12 @@ class Employee extends Model
     public function transfers(): HasMany
     {
         return $this->hasMany(DepartmentTransfer::class);
+    }
+
+    /** @return HasMany<EmploymentHistory, $this> */
+    public function employmentHistory(): HasMany
+    {
+        return $this->hasMany(EmploymentHistory::class);
     }
 
     public function isActive(): bool
