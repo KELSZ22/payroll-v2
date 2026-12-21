@@ -136,6 +136,8 @@ class PermissionCatalog
                 'employees.update',
                 'attendance.view',
                 'leave.view',
+                'approvals.view',
+                'approvals.create',
             ],
             SystemRole::FinanceDirector->value => [
                 'dashboard.view',
@@ -162,6 +164,10 @@ class PermissionCatalog
                 'payroll.approve',
                 'payroll.export',
                 'compensation.view',
+                'approvals.view',
+                'approvals.review',
+                'approvals.approve',
+                'approvals.reject',
                 'reports.view',
             ],
             SystemRole::PayrollOfficer->value => [
@@ -171,6 +177,8 @@ class PermissionCatalog
                 'payroll.calculate',
                 'payroll.submit',
                 'compensation.view',
+                'approvals.view',
+                'approvals.create',
             ],
             SystemRole::DepartmentManager->value => [
                 'dashboard.view',
@@ -185,6 +193,7 @@ class PermissionCatalog
                 'approvals.review',
                 'approvals.approve',
                 'approvals.reject',
+                'approvals.delegate',
             ],
             SystemRole::TeamLeader->value => [
                 'dashboard.view',
@@ -194,6 +203,9 @@ class PermissionCatalog
                 'leave.view',
                 'approvals.view',
                 'approvals.review',
+                'approvals.approve',
+                'approvals.reject',
+                'approvals.delegate',
             ],
             SystemRole::Employee->value => [
                 'dashboard.view',
@@ -202,6 +214,8 @@ class PermissionCatalog
                 'attendance.create',
                 'leave.view',
                 'leave.create',
+                'approvals.view',
+                'approvals.create',
             ],
             SystemRole::Auditor->value => array_values(array_unique([
                 ...$viewPermissions,

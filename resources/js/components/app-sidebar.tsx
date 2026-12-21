@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react';
 import {
     BookOpen,
     Building2,
+    ClipboardCheck,
     FolderGit2,
     LayoutGrid,
     Shield,
@@ -22,6 +23,7 @@ import {
 import { usePermissions } from '@/hooks/use-permissions';
 import { dashboard } from '@/routes';
 import { index as accessControlIndex } from '@/routes/access-control';
+import { index as approvalsIndex } from '@/routes/approvals';
 import { index as departmentsIndex } from '@/routes/departments';
 import type { NavItem } from '@/types';
 
@@ -53,6 +55,15 @@ export function AppSidebar() {
                       title: 'Departments',
                       href: departmentsIndex(),
                       icon: Building2,
+                  },
+              ]
+            : []),
+        ...(canAny(['approvals.view', 'approvals.create'])
+            ? [
+                  {
+                      title: 'Approvals',
+                      href: approvalsIndex(),
+                      icon: ClipboardCheck,
                   },
               ]
             : []),
