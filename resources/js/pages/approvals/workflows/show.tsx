@@ -1,5 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -39,7 +40,7 @@ type WorkflowShow = {
             conditions: Array<{
                 field: string;
                 operator: string;
-                value: string | number;
+                value: string | number | boolean;
             }> | null;
             deadline_hours: number | null;
             escalate_to_role: string | null;
@@ -79,7 +80,7 @@ export default function ShowApprovalWorkflow({
     const published = workflow.versions.find(
         (version) => version.status === 'published',
     );
-    const editable = draft ?? published;
+    const editable = draft ?? published ?? workflow.versions[0];
 
     return (
         <>
@@ -97,12 +98,16 @@ export default function ShowApprovalWorkflow({
                 <ApprovalsNav />
 
                 <div className="flex flex-wrap gap-2">
-                    {can.publish && (
+                    {can.publish && draft && (
                         <Form {...publish.form(workflow.id)}>
-                            {({ processing }) => (
-                                <Button type="submit" disabled={processing}>
-                                    Publish draft
-                                </Button>
+                            {({ processing, errors }) => (
+                                <div className="grid gap-2">
+                                    <Button type="submit" disabled={processing}>
+                                        Publish draft
+                                    </Button>
+                                    <InputError message={errors.version} />
+                                    <InputError message={errors.steps} />
+                                </div>
                             )}
                         </Form>
                     )}
@@ -145,6 +150,8 @@ export default function ShowApprovalWorkflow({
                         lockIdentity
                         workflow={{
                             name: workflow.name,
+                            request_type: workflow.request_type,
+                            department_id: workflow.department?.id ?? null,
                             description: workflow.description,
                             prevent_self_approval:
                                 workflow.prevent_self_approval,

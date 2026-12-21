@@ -4,6 +4,10 @@ use App\Features\Approvals\Models\ApprovalStep;
 use App\Features\Approvals\Models\ApprovalStepApprover;
 use App\Features\Approvals\Models\ApprovalWorkflow;
 use App\Features\Approvals\Models\ApprovalWorkflowVersion;
+use App\Features\Employees\Models\Employee;
+use App\Features\Payroll\Models\PayrollEntry;
+use App\Features\Payroll\Models\PayrollRun;
+use App\Features\Payroll\Services\PayrollCalculator;
 use App\Models\User;
 use App\Shared\Enums\ApprovalApproverType;
 use App\Shared\Enums\ApprovalCompletionRule;
@@ -105,4 +109,23 @@ function publishedApprovalWorkflow(array $steps, array $attributes = []): Approv
     }
 
     return $workflow->fresh(['publishedVersion.steps.approvers']) ?? $workflow;
+}
+
+/** @param array<string, mixed> $overrides */
+function insightEntry(PayrollRun $run, array $overrides = [], ?Employee $employee = null): PayrollEntry
+{
+    $employee ??= Employee::factory()->create();
+    $day = array_replace(['attendance_id' => 100, 'work_date' => $run->period_end->toDateString(), 'compensation_rate_id' => 100,
+        'regular_minutes' => 480, 'overtime_minutes' => 0, 'hourly_rate_minor' => 10000, 'overtime_multiplier_bps' => 12500], $overrides['day'] ?? []);
+    $adjustments = $overrides['adjustments'] ?? [];
+    $totals = app(PayrollCalculator::class)->calculate([$day], $adjustments);
+    $entry = PayrollEntry::factory()->create(['payroll_run_id' => $run->id, 'employee_id' => $employee->id,
+        'snapshot' => ['version' => 'hourly-v1', 'currency' => $run->currency, 'employee' => $employee->only(['first_name', 'last_name', 'employee_number']),
+            'department' => $run->department->only(['name', 'code']), 'days' => [$day], 'adjustments' => $adjustments, 'totals' => $totals],
+        ...array_intersect_key($totals, array_flip(['gross_minor', 'deductions_minor', 'net_minor'])),
+    ]);
+    $run->update(['calculation_version' => 'hourly-v1', 'gross_minor' => $run->entries()->sum('gross_minor'),
+        'deductions_minor' => $run->entries()->sum('deductions_minor'), 'net_minor' => $run->entries()->sum('net_minor')]);
+
+    return $entry;
 }

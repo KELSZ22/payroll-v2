@@ -2,6 +2,7 @@
 
 namespace App\Features\Approvals\Controllers;
 
+use App\Features\AccessControl\Models\Role;
 use App\Features\Approvals\Actions\SaveApprovalWorkflowAction;
 use App\Features\Approvals\Models\ApprovalStep;
 use App\Features\Approvals\Models\ApprovalStepApprover;
@@ -17,10 +18,10 @@ use App\Shared\Enums\ApprovalApproverType;
 use App\Shared\Enums\ApprovalCompletionRule;
 use App\Shared\Enums\ApprovalConditionOperator;
 use App\Shared\Enums\ApprovalRequestType;
-use App\Shared\Enums\SystemRole;
 use App\Shared\Support\PermissionCatalog;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -95,8 +96,8 @@ class ApprovalWorkflowController extends Controller
                 'description' => $workflow->description,
                 'request_type' => $workflow->request_type->value,
                 'request_type_label' => $workflow->request_type->label(),
-                'prevent_self_approval' => $workflow->prevent_self_approval,
-                'require_separation_of_duties' => $workflow->require_separation_of_duties,
+                'prevent_self_approval' => $workflow->draftVersion?->settings['prevent_self_approval'] ?? $workflow->publishedVersion?->settings['prevent_self_approval'] ?? $workflow->prevent_self_approval,
+                'require_separation_of_duties' => $workflow->draftVersion?->settings['require_separation_of_duties'] ?? $workflow->publishedVersion?->settings['require_separation_of_duties'] ?? $workflow->require_separation_of_duties,
                 'is_active' => $workflow->is_active,
                 'department' => $workflow->department === null ? null : [
                     'id' => $workflow->department->id,
@@ -148,14 +149,17 @@ class ApprovalWorkflowController extends Controller
         return to_route('approvals.workflows.show', $workflow);
     }
 
-    public function publish(Request $request, ApprovalWorkflow $workflow, ApprovalEngine $engine, SaveApprovalWorkflowAction $saveWorkflow): RedirectResponse
+    public function publish(Request $request, ApprovalWorkflow $workflow, ApprovalEngine $engine): RedirectResponse
     {
         $this->authorize('publish', $workflow);
 
         $user = $request->user();
         abort_unless($user instanceof User, 403);
 
-        $draft = $workflow->draftVersion ?? $saveWorkflow->createDraftFromLatest($workflow);
+        $draft = $workflow->draftVersion;
+        if ($draft === null) {
+            throw ValidationException::withMessages(['version' => 'Save a draft before publishing.']);
+        }
         $engine->publish($user, $draft);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Workflow version published.')]);
@@ -199,10 +203,7 @@ class ApprovalWorkflowController extends Controller
                 'value' => $operator->value,
                 'label' => $operator->label(),
             ])->values(),
-            'roles' => collect(SystemRole::cases())->map(fn (SystemRole $role): array => [
-                'value' => $role->value,
-                'label' => $role->value,
-            ])->values(),
+            'roles' => Role::query()->orderBy('name')->get()->map(fn ($role): array => ['value' => $role->name, 'label' => $role->name])->values(),
             'permissions' => PermissionCatalog::all(),
             'departments' => Department::query()->notArchived()->orderBy('path')->get(['id', 'name', 'code']),
             'users' => User::query()->orderBy('name')->get(['id', 'name', 'email']),

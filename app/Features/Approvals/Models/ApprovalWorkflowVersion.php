@@ -19,10 +19,11 @@ use Illuminate\Support\Carbon;
  * @property ApprovalVersionStatus $status
  * @property Carbon|null $published_at
  * @property int|null $published_by
+ * @property array{prevent_self_approval?: bool, require_separation_of_duties?: bool}|null $settings
  * @property string|null $notes
  * @property-read ApprovalWorkflow $workflow
  */
-#[Fillable(['approval_workflow_id', 'version', 'status', 'published_at', 'published_by', 'notes'])]
+#[Fillable(['approval_workflow_id', 'version', 'status', 'published_at', 'published_by', 'notes', 'settings'])]
 class ApprovalWorkflowVersion extends Model
 {
     /** @use HasFactory<ApprovalWorkflowVersionFactory> */
@@ -36,6 +37,7 @@ class ApprovalWorkflowVersion extends Model
         return [
             'status' => ApprovalVersionStatus::class,
             'published_at' => 'datetime',
+            'settings' => 'array',
         ];
     }
 

@@ -37,6 +37,7 @@ class SaveApprovalWorkflowAction
                 'approval_workflow_id' => $workflow->id,
                 'version' => 1,
                 'status' => ApprovalVersionStatus::Draft,
+                'settings' => $workflow->only(['prevent_self_approval', 'require_separation_of_duties']),
             ]);
 
             $this->replaceSteps($version, $data['steps'] ?? []);
@@ -58,11 +59,10 @@ class SaveApprovalWorkflowAction
     public function updateDraft(User $actor, ApprovalWorkflow $workflow, array $data): ApprovalWorkflow
     {
         return DB::transaction(function () use ($actor, $workflow, $data): ApprovalWorkflow {
+            $workflow = ApprovalWorkflow::query()->lockForUpdate()->findOrFail($workflow->id);
             $workflow->forceFill([
                 'name' => $data['name'],
                 'description' => $data['description'] ?? null,
-                'prevent_self_approval' => $data['prevent_self_approval'] ?? true,
-                'require_separation_of_duties' => $data['require_separation_of_duties'] ?? false,
             ])->save();
 
             $draft = $workflow->draftVersion;
@@ -71,6 +71,10 @@ class SaveApprovalWorkflowAction
                 $draft = $this->createDraftFromLatest($workflow);
             }
 
+            $draft->fill(['settings' => [
+                'prevent_self_approval' => $data['prevent_self_approval'] ?? true,
+                'require_separation_of_duties' => $data['require_separation_of_duties'] ?? false,
+            ]])->save();
             $this->replaceSteps($draft, $data['steps'] ?? []);
 
             $this->auditLogger->record(
@@ -102,6 +106,7 @@ class SaveApprovalWorkflowAction
             'approval_workflow_id' => $workflow->id,
             'version' => $nextVersion,
             'status' => ApprovalVersionStatus::Draft,
+            'settings' => $latest->settings ?? $workflow->only(['prevent_self_approval', 'require_separation_of_duties']),
         ]);
 
         if ($latest !== null) {
@@ -134,20 +139,23 @@ class SaveApprovalWorkflowAction
 
     public function disable(User $actor, ApprovalWorkflow $workflow): ApprovalWorkflow
     {
-        $workflow->forceFill(['is_active' => false])->save();
+        return DB::transaction(function () use ($actor, $workflow): ApprovalWorkflow {
+            $workflow = ApprovalWorkflow::query()->lockForUpdate()->findOrFail($workflow->id);
+            $workflow->forceFill(['is_active' => false])->save();
 
-        $workflow->versions()
-            ->where('status', ApprovalVersionStatus::Published)
-            ->update(['status' => ApprovalVersionStatus::Disabled]);
+            $workflow->versions()
+                ->where('status', ApprovalVersionStatus::Published)
+                ->update(['status' => ApprovalVersionStatus::Disabled]);
 
-        $this->auditLogger->record(
-            action: 'approval.workflow.disabled',
-            auditable: $workflow,
-            newValues: ['is_active' => false],
-            actor: $actor,
-        );
+            $this->auditLogger->record(
+                action: 'approval.workflow.disabled',
+                auditable: $workflow,
+                newValues: ['is_active' => false],
+                actor: $actor,
+            );
 
-        return $workflow->refresh();
+            return $workflow->refresh();
+        });
     }
 
     /**

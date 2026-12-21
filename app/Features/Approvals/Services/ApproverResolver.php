@@ -46,7 +46,7 @@ class ApproverResolver
             ];
         }
 
-        if ($step->prevent_self_approval || $request->workflow->prevent_self_approval) {
+        if ($step->prevent_self_approval || ($request->workflow_snapshot['prevent_self_approval'] ?? true)) {
             unset($resolved[$request->requester_id]);
         }
 

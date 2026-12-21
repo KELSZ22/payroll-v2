@@ -409,13 +409,13 @@ class ApprovalEngine
             ]);
         }
 
-        if (($step->prevent_self_approval || $request->workflow->prevent_self_approval) && $actor->id === $request->requester_id) {
+        if (($step->prevent_self_approval || ($request->workflow_snapshot['prevent_self_approval'] ?? true)) && $actor->id === $request->requester_id) {
             throw ValidationException::withMessages([
                 'request' => 'You cannot approve or reject your own request.',
             ]);
         }
 
-        if ($request->workflow->require_separation_of_duties) {
+        if ($request->workflow_snapshot['require_separation_of_duties'] ?? false) {
             $this->assertSeparationOfDuties($actor, $request, $step);
         }
     }
@@ -479,8 +479,8 @@ class ApprovalEngine
             'workflow_id' => $workflow->id,
             'workflow_code' => $workflow->code,
             'version' => $version->version,
-            'prevent_self_approval' => $workflow->prevent_self_approval,
-            'require_separation_of_duties' => $workflow->require_separation_of_duties,
+            'prevent_self_approval' => $version->settings['prevent_self_approval'] ?? $workflow->prevent_self_approval,
+            'require_separation_of_duties' => $version->settings['require_separation_of_duties'] ?? $workflow->require_separation_of_duties,
             'steps' => $version->steps->map(fn (ApprovalStep $step): array => [
                 'id' => $step->id,
                 'name' => $step->name,
@@ -510,29 +510,31 @@ class ApprovalEngine
 
     public function publish(User $actor, ApprovalWorkflowVersion $version): ApprovalWorkflowVersion
     {
-        $version->load(['steps.approvers', 'workflow.versions']);
+        return DB::transaction(function () use ($actor, $version): ApprovalWorkflowVersion {
+            ApprovalWorkflow::query()->whereKey($version->approval_workflow_id)->lockForUpdate()->firstOrFail();
+            $version = ApprovalWorkflowVersion::query()->lockForUpdate()->findOrFail($version->id);
+            $version->load(['steps.approvers', 'workflow.versions']);
 
-        if (! $version->isDraft()) {
-            throw ValidationException::withMessages([
-                'version' => 'Only draft workflow versions can be published.',
-            ]);
-        }
-
-        if ($version->steps->isEmpty()) {
-            throw ValidationException::withMessages([
-                'steps' => 'A workflow version must include at least one step before publishing.',
-            ]);
-        }
-
-        foreach ($version->steps as $step) {
-            if ($step->approvers->isEmpty()) {
+            if (! $version->isDraft()) {
                 throw ValidationException::withMessages([
-                    'steps' => 'Each workflow step must have at least one approver.',
+                    'version' => 'Only draft workflow versions can be published.',
                 ]);
             }
-        }
 
-        return DB::transaction(function () use ($actor, $version): ApprovalWorkflowVersion {
+            if ($version->steps->isEmpty()) {
+                throw ValidationException::withMessages([
+                    'steps' => 'A workflow version must include at least one step before publishing.',
+                ]);
+            }
+
+            foreach ($version->steps as $step) {
+                if ($step->approvers->isEmpty()) {
+                    throw ValidationException::withMessages([
+                        'steps' => 'Each workflow step must have at least one approver.',
+                    ]);
+                }
+            }
+
             ApprovalWorkflowVersion::query()
                 ->where('approval_workflow_id', $version->approval_workflow_id)
                 ->where('status', ApprovalVersionStatus::Published)
@@ -544,7 +546,7 @@ class ApprovalEngine
                 'published_by' => $actor->id,
             ])->save();
 
-            $version->workflow->forceFill(['is_active' => true])->save();
+            $version->workflow->forceFill(['is_active' => true, ...($version->settings ?? [])])->save();
 
             $this->auditLogger->record(
                 action: 'approval.workflow.published',

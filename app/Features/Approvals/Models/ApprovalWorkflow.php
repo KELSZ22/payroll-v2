@@ -7,6 +7,7 @@ use App\Shared\Enums\ApprovalRequestType;
 use App\Shared\Enums\ApprovalVersionStatus;
 use Database\Factories\ApprovalWorkflowFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -82,8 +83,7 @@ class ApprovalWorkflow extends Model
     public function publishedVersion(): HasOne
     {
         return $this->hasOne(ApprovalWorkflowVersion::class)
-            ->where('status', ApprovalVersionStatus::Published)
-            ->latestOfMany('version');
+            ->ofMany(['version' => 'max'], fn (Builder $query) => $query->where('status', ApprovalVersionStatus::Published));
     }
 
     /**
@@ -92,8 +92,7 @@ class ApprovalWorkflow extends Model
     public function draftVersion(): HasOne
     {
         return $this->hasOne(ApprovalWorkflowVersion::class)
-            ->where('status', ApprovalVersionStatus::Draft)
-            ->latestOfMany('version');
+            ->ofMany(['version' => 'max'], fn (Builder $query) => $query->where('status', ApprovalVersionStatus::Draft));
     }
 
     /**

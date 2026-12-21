@@ -7,6 +7,7 @@ import {
     LayoutGrid,
     Shield,
     Users,
+    ChartNoAxesCombined,
     Clock,
     Wallet,
     ReceiptText,
@@ -34,6 +35,7 @@ import { index as attendanceIndex } from '@/routes/attendance';
 import { index as compensationIndex } from '@/routes/compensation';
 import { index as payrollIndex } from '@/routes/payroll';
 import { index as payslipsIndex } from '@/routes/payslips';
+import { index as analyticsIndex } from '@/routes/analytics';
 import type { NavItem } from '@/types';
 
 const footerNavItems: NavItem[] = [
@@ -86,6 +88,15 @@ export function AppSidebar() {
             ? [{ title: 'Payroll', href: payrollIndex(), icon: ReceiptText }]
             : []),
         { title: 'My payslips', href: payslipsIndex(), icon: ReceiptText },
+        ...(canAny(['reports.view']) && canAny(['payroll.view'])
+            ? [
+                  {
+                      title: 'Payroll insights',
+                      href: analyticsIndex(),
+                      icon: ChartNoAxesCombined,
+                  },
+              ]
+            : []),
         ...(canAny(['approvals.view', 'approvals.create'])
             ? [
                   {

@@ -23,6 +23,9 @@ import {
     submit,
 } from '@/routes/payroll';
 import { show as payslipShow } from '@/routes/payslips';
+import { usePermissions } from '@/hooks/use-permissions';
+import { replay as replayPayroll } from '@/routes/analytics';
+import { index as anomalyIndex } from '@/routes/analytics/anomalies';
 import type { PayrollRun } from '@/types/payroll';
 
 type Props = {
@@ -70,6 +73,7 @@ export default function ShowPayroll({
     employees,
     can,
 }: Props) {
+    const { can: hasPermission } = usePermissions();
     const actions = [
         {
             key: 'calculate',
@@ -109,6 +113,19 @@ export default function ShowPayroll({
                     title={run.name}
                     description={`${run.department.name} · ${run.period_start.slice(0, 10)} – ${run.period_end.slice(0, 10)}`}
                 />
+                {hasPermission('reports.view') && (
+                    <div className="flex flex-wrap gap-3 text-sm">
+                        <Link
+                            className="underline"
+                            href={replayPayroll(run.id)}
+                        >
+                            Replay / compare snapshots
+                        </Link>
+                        <Link className="underline" href={anomalyIndex(run.id)}>
+                            Anomaly checks
+                        </Link>
+                    </div>
+                )}
                 <div className="flex flex-wrap items-center gap-3">
                     <Badge variant="secondary">{run.status}</Badge>
                     <span className="text-sm text-muted-foreground">
