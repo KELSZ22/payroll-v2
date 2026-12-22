@@ -27,8 +27,8 @@ export default function ApprovalWorkflowsIndex({ workflows, can }: Props) {
     return (
         <>
             <Head title="Approval workflows" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
-                <div className="flex items-start justify-between gap-4">
+            <div className="workspace-page">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Approval workflows"
                         description="Configure sequential, parallel, and conditional approval chains."
@@ -53,7 +53,7 @@ export default function ApprovalWorkflowsIndex({ workflows, can }: Props) {
                             workflows.map((workflow) => (
                                 <div
                                     key={workflow.id}
-                                    className="flex items-center justify-between gap-3 border-b pb-3 last:border-0"
+                                    className="record-list-item"
                                 >
                                     <div>
                                         <p className="font-medium">

@@ -71,5 +71,5 @@ export function PayrollPagination({
 }
 
 export function money(minor: number, currency: string): string {
-    return `${currency} ${(minor / 100).toFixed(2)}`;
+    return `${currency} ${new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(minor / 100)}`;
 }

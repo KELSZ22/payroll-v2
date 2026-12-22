@@ -54,7 +54,7 @@ export default function ApprovalDelegations({
     return (
         <>
             <Head title="Approval delegations" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Approval delegations"
                     description="Temporarily assign approval authority with a start and end date."

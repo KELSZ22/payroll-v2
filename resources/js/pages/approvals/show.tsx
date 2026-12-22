@@ -52,8 +52,8 @@ export default function ShowApprovalRequest({ approvalRequest, can }: Props) {
     return (
         <>
             <Head title={approvalRequest.title} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
-                <div className="flex items-start justify-between gap-4">
+            <div className="workspace-page">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title={approvalRequest.title}
                         description={`${approvalRequest.request_type_label} · ${approvalRequest.workflow.name} v${approvalRequest.workflow.version}`}

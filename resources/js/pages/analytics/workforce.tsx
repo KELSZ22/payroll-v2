@@ -36,7 +36,7 @@ export default function WorkforceTwin({
     return (
         <>
             <Head title="Workforce Digital Twin" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Workforce Digital Twin"
                     description="Inspect dated department assignments and model payroll changes against a released pay period."
@@ -102,7 +102,7 @@ export default function WorkforceTwin({
                     scope.
                 </p>
                 {canCreate && (
-                    <section className="rounded-lg border p-5">
+                    <section className="editor-panel">
                         <h2 className="mb-4 text-lg font-semibold">
                             Save a staffing scenario
                         </h2>

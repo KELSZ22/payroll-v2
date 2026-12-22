@@ -61,7 +61,7 @@ export default function Scopes({
     return (
         <>
             <Head title="Access scopes" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Access scopes"
                     description="Limit role permissions to authorized departments and records."
@@ -69,10 +69,17 @@ export default function Scopes({
                 <AccessControlNav />
 
                 {canManage && (
-                    <Form {...store.form()} className="space-y-4 rounded-xl border p-4">
+                    <Form
+                        {...store.form()}
+                        className="space-y-4 rounded-xl border p-4"
+                    >
                         {({ errors, processing }) => (
                             <>
-                                <input type="hidden" name="user_id" value={userId} />
+                                <input
+                                    type="hidden"
+                                    name="user_id"
+                                    value={userId}
+                                />
                                 <input
                                     type="hidden"
                                     name="scope_type"
@@ -130,7 +137,9 @@ export default function Scopes({
                                                 ))}
                                             </SelectContent>
                                         </Select>
-                                        <InputError message={errors.scope_type} />
+                                        <InputError
+                                            message={errors.scope_type}
+                                        />
                                     </div>
                                 </div>
 
@@ -149,7 +158,9 @@ export default function Scopes({
                                                     checked={departmentIds.includes(
                                                         department.id,
                                                     )}
-                                                    onCheckedChange={(value) => {
+                                                    onCheckedChange={(
+                                                        value,
+                                                    ) => {
                                                         setDepartmentIds(
                                                             (current) =>
                                                                 value === true
@@ -194,7 +205,7 @@ export default function Scopes({
                         {assignments.map((assignment) => (
                             <div
                                 key={assignment.id}
-                                className="flex items-start justify-between gap-4 rounded-xl border p-4"
+                                className="flex flex-wrap items-start justify-between gap-4 rounded-xl border p-4"
                             >
                                 <div className="space-y-2">
                                     <p className="font-medium">

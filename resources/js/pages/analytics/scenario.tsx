@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { RecordTable } from '@/components/record-table';
 import Heading from '@/components/heading';
 import { AnalyticsNav } from '@/features/analytics/components/analytics-nav';
 import { money } from '@/features/payroll/components/payroll-fields';
@@ -9,7 +10,7 @@ export default function ScenarioResult({ scenario }: { scenario: Scenario }) {
     return (
         <>
             <Head title={scenario.name} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={scenario.name}
                     description={`Saved workforce scenario · ${scenario.version} · ${scenario.created_at.slice(0, 10)}`}
@@ -36,7 +37,7 @@ export default function ScenarioResult({ scenario }: { scenario: Scenario }) {
                             `${scenario.inputs.overtime_change_percent}%`,
                         ],
                     ].map(([label, value]) => (
-                        <div key={label} className="rounded-lg border p-5">
+                        <div key={label} className="editor-panel">
                             <p className="text-sm text-muted-foreground">
                                 {label}
                             </p>
@@ -46,7 +47,7 @@ export default function ScenarioResult({ scenario }: { scenario: Scenario }) {
                         </div>
                     ))}
                 </div>
-                <div className="overflow-x-auto rounded-lg border">
+                <RecordTable>
                     <table className="w-full text-left text-sm">
                         <thead className="bg-muted/50">
                             <tr>
@@ -95,8 +96,8 @@ export default function ScenarioResult({ scenario }: { scenario: Scenario }) {
                             ))}
                         </tbody>
                     </table>
-                </div>
-                <section className="grid gap-3 rounded-lg border p-5">
+                </RecordTable>
+                <section className="editor-panel grid gap-3">
                     <h2 className="font-semibold">Model assumptions</h2>
                     <ul className="grid list-disc gap-2 pl-5 text-sm text-muted-foreground">
                         {result.assumptions.map((assumption) => (

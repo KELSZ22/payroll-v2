@@ -31,7 +31,7 @@ export default function ReplayPayroll({ run, comparisons, history }: Props) {
     return (
         <>
             <Head title={`Replay ${run.name}`} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={run.name}
                     description={`Saved calculation replay · ${run.calculation_version ?? 'Unknown version'} · ${run.status}`}
@@ -95,7 +95,7 @@ export default function ReplayPayroll({ run, comparisons, history }: Props) {
                 <div className="grid gap-4">
                     {history.entries.map((entry) => (
                         <article
-                            className="grid gap-4 rounded-lg border p-5"
+                            className="editor-panel grid gap-4"
                             key={entry.id}
                         >
                             <div className="flex flex-wrap justify-between gap-3">

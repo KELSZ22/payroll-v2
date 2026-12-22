@@ -35,7 +35,7 @@ export default function CreateApprovalRequest({
     return (
         <>
             <Head title="New approval request" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="New approval request"
                     description="Submit a request using the published workflow for its type and department."

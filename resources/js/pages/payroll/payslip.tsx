@@ -20,7 +20,7 @@ export default function Payslip({ entry, run }: Props) {
     return (
         <>
             <Head title={`Payslip ${entry.id}`} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title={
@@ -38,7 +38,7 @@ export default function Payslip({ entry, run }: Props) {
                         Print / save PDF
                     </Button>
                 </div>
-                <article className="grid max-w-5xl gap-6 rounded-lg border p-6 print:border-0">
+                <article className="grid max-w-5xl gap-8 rounded-xl border bg-card p-6 sm:p-10 print:border-0">
                     <div className="flex flex-wrap justify-between gap-4">
                         <div>
                             <h2 className="text-xl font-semibold">

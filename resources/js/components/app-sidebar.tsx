@@ -1,9 +1,7 @@
 import { Link } from '@inertiajs/react';
 import {
-    BookOpen,
     Building2,
     ClipboardCheck,
-    FolderGit2,
     LayoutGrid,
     Shield,
     Users,
@@ -13,7 +11,6 @@ import {
     ReceiptText,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -37,19 +34,6 @@ import { index as payrollIndex } from '@/routes/payroll';
 import { index as payslipsIndex } from '@/routes/payslips';
 import { index as analyticsIndex } from '@/routes/analytics';
 import type { NavItem } from '@/types';
-
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
 
 export function AppSidebar() {
     const { canAny } = usePermissions();
@@ -119,7 +103,7 @@ export function AppSidebar() {
 
     return (
         <Sidebar collapsible="icon" variant="inset">
-            <SidebarHeader>
+            <SidebarHeader className="px-4 pt-5 pb-3">
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
@@ -132,11 +116,37 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                {[
+                    { label: 'Workspace', titles: ['Dashboard', 'Approvals'] },
+                    {
+                        label: 'People',
+                        titles: ['Employees', 'Departments', 'Attendance'],
+                    },
+                    {
+                        label: 'Pay & reporting',
+                        titles: [
+                            'Payroll',
+                            'Compensation',
+                            'My payslips',
+                            'Payroll insights',
+                        ],
+                    },
+                    { label: 'Administration', titles: ['Access Control'] },
+                ].map((group) => {
+                    const items = group.titles.flatMap((title) =>
+                        mainNavItems.filter((item) => item.title === title),
+                    );
+                    return items.length > 0 ? (
+                        <NavMain
+                            key={group.label}
+                            label={group.label}
+                            items={items}
+                        />
+                    ) : null;
+                })}
             </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
+            <SidebarFooter className="border-t border-sidebar-border p-3">
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

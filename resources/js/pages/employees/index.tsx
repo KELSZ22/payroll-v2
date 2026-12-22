@@ -1,6 +1,7 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { RecordTable } from '@/components/record-table';
 import Heading from '@/components/heading';
-import { Badge } from '@/components/ui/badge';
+import { StatusLabel } from '@/components/status-label';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -31,7 +32,7 @@ export default function Employees({
     return (
         <>
             <Head title="Employees" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Employees"
@@ -43,10 +44,7 @@ export default function Employees({
                         </Button>
                     )}
                 </div>
-                <Form
-                    {...index.form()}
-                    className="grid items-end gap-3 sm:grid-cols-4"
-                >
+                <Form {...index.form()} className="filter-bar">
                     <div className="grid gap-2">
                         <Label htmlFor="search">Search employees</Label>
                         <Input
@@ -91,52 +89,84 @@ export default function Employees({
                     </div>
                     <Button variant="outline">Apply filters</Button>
                 </Form>
-                <div className="overflow-x-auto rounded-lg border">
-                    <table className="w-full text-left text-sm">
-                        <thead className="bg-muted/50 text-muted-foreground">
-                            <tr>
-                                <th className="p-4">Employee</th>
-                                <th className="p-4">Job title</th>
-                                <th className="p-4">Status</th>
-                                <th className="p-4">Hire date</th>
-                            </tr>
-                        </thead>
-                        <tbody className="divide-y">
-                            {employees.data.map((employee) => (
-                                <tr key={employee.id}>
-                                    <td className="p-4">
-                                        <Link
-                                            className="font-medium underline-offset-4 hover:underline"
-                                            href={show(employee.id)}
-                                        >
-                                            {employee.full_name}
-                                        </Link>
-                                        <p className="text-muted-foreground">
-                                            {employee.employee_number} ·{' '}
-                                            {employee.email}
-                                        </p>
-                                    </td>
-                                    <td className="p-4">
-                                        {employee.job_title ?? '—'}
-                                    </td>
-                                    <td className="p-4">
-                                        <Badge variant="secondary">
-                                            {employee.status}
-                                        </Badge>
-                                    </td>
-                                    <td className="p-4">
-                                        {employee.hired_on ?? '—'}
-                                    </td>
+                <section
+                    aria-label="Employee directory"
+                    className="grid min-w-0 gap-3"
+                >
+                    <div className="flex items-baseline justify-between gap-3">
+                        <h2 className="text-base font-semibold">
+                            Employee directory
+                        </h2>
+                        <span className="text-sm text-muted-foreground tabular-nums">
+                            {employees.total} records
+                        </span>
+                    </div>
+                    <RecordTable>
+                        <table className="w-full text-left text-sm">
+                            <thead className="bg-muted/50 text-muted-foreground">
+                                <tr>
+                                    <th className="p-4">Employee</th>
+                                    <th className="p-4">Job title</th>
+                                    <th className="p-4">Status</th>
+                                    <th className="p-4">Hire date</th>
                                 </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                    {employees.data.length === 0 && (
-                        <p className="p-8 text-center text-sm text-muted-foreground">
-                            No employees match your filters.
-                        </p>
-                    )}
-                </div>
+                            </thead>
+                            <tbody className="divide-y">
+                                {employees.data.map((employee) => (
+                                    <tr key={employee.id}>
+                                        <td className="p-4">
+                                            <div className="flex items-center gap-3">
+                                                <span
+                                                    aria-hidden
+                                                    className="hidden size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-secondary-foreground sm:flex"
+                                                >
+                                                    {employee.first_name.slice(
+                                                        0,
+                                                        1,
+                                                    )}
+                                                    {employee.last_name.slice(
+                                                        0,
+                                                        1,
+                                                    )}
+                                                </span>
+                                                <div className="min-w-0">
+                                                    <Link
+                                                        className="font-medium underline-offset-4 hover:underline"
+                                                        href={show(employee.id)}
+                                                    >
+                                                        {employee.full_name}
+                                                    </Link>
+                                                    <p className="text-muted-foreground">
+                                                        {
+                                                            employee.employee_number
+                                                        }{' '}
+                                                        · {employee.email}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="p-4">
+                                            {employee.job_title ?? '—'}
+                                        </td>
+                                        <td className="p-4">
+                                            <StatusLabel
+                                                status={employee.status}
+                                            />
+                                        </td>
+                                        <td className="p-4">
+                                            {employee.hired_on ?? '—'}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                        {employees.data.length === 0 && (
+                            <p className="p-8 text-center text-sm text-muted-foreground">
+                                No employees match your filters.
+                            </p>
+                        )}
+                    </RecordTable>
+                </section>
                 <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
                     <p className="text-muted-foreground">
                         {employees.total} employees · Page{' '}

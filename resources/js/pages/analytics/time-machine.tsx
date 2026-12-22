@@ -14,7 +14,7 @@ export default function TimeMachine({ runs }: { runs: Paginated<InsightRun> }) {
     return (
         <>
             <Head title="Payroll Time Machine" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Payroll Time Machine"
                     description="Inspect and replay saved payroll snapshots, including cancelled runs, without changing payroll history."
@@ -24,7 +24,7 @@ export default function TimeMachine({ runs }: { runs: Paginated<InsightRun> }) {
                     {runs.data.map((run) => (
                         <article
                             key={run.id}
-                            className="flex flex-wrap items-center justify-between gap-4 rounded-lg border p-5"
+                            className="editor-panel flex flex-wrap items-center justify-between gap-4"
                         >
                             <div>
                                 <Link

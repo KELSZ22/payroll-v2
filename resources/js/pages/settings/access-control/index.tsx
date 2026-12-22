@@ -12,10 +12,7 @@ import {
 } from '@/components/ui/select';
 import { AccessControlNav } from '@/features/access-control/components/access-control-nav';
 import { index as accessControlIndex } from '@/routes/access-control';
-import type {
-    AccessControlUser,
-    EffectiveAccessPreview,
-} from '@/types';
+import type { AccessControlUser, EffectiveAccessPreview } from '@/types';
 
 type HistoryItem = {
     id: number;
@@ -45,7 +42,7 @@ export default function AccessControlIndex({
     return (
         <>
             <Head title="Access control" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Access control"
                     description="Manage roles, permissions, assignments, and department scopes."
@@ -116,14 +113,16 @@ export default function AccessControlIndex({
                                         {preview.scope.label}
                                     </p>
                                     <div className="flex flex-wrap gap-2">
-                                        {preview.permissions.map((permission) => (
-                                            <Badge
-                                                key={permission}
-                                                variant="secondary"
-                                            >
-                                                {permission}
-                                            </Badge>
-                                        ))}
+                                        {preview.permissions.map(
+                                            (permission) => (
+                                                <Badge
+                                                    key={permission}
+                                                    variant="secondary"
+                                                >
+                                                    {permission}
+                                                </Badge>
+                                            ),
+                                        )}
                                     </div>
                                 </div>
                             ) : (

@@ -21,7 +21,7 @@ export default function Payslips({ payslips }: Props) {
     return (
         <>
             <Head title="My payslips" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="My payslips"
                     description="Your payslips become available after payroll is released."
@@ -31,7 +31,7 @@ export default function Payslips({ payslips }: Props) {
                         <Link
                             key={entry.id}
                             href={show(entry.id)}
-                            className="flex flex-wrap justify-between gap-3 rounded-lg border p-5 hover:bg-muted/50"
+                            className="editor-panel flex flex-wrap justify-between gap-3 hover:bg-muted/50"
                         >
                             <div>
                                 <p className="font-medium">{entry.run.name}</p>

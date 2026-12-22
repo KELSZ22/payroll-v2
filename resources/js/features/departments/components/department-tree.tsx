@@ -1,21 +1,9 @@
 import { Link } from '@inertiajs/react';
 import { ChevronRight } from 'lucide-react';
 import { useState } from 'react';
-import { Badge } from '@/components/ui/badge';
+import { StatusLabel } from '@/components/status-label';
 import { show } from '@/routes/departments';
 import type { DepartmentTreeNode } from '@/types';
-
-function StatusBadge({ status }: { status: DepartmentTreeNode['status'] }) {
-    if (status === 'active') {
-        return <Badge variant="secondary">Active</Badge>;
-    }
-
-    return (
-        <Badge variant="outline" className="capitalize">
-            {status}
-        </Badge>
-    );
-}
 
 function TreeNode({
     node,
@@ -29,7 +17,7 @@ function TreeNode({
 
     return (
         <li>
-            <div className="flex items-center gap-2 rounded-md px-2 py-1.5 hover:bg-muted/60">
+            <div className="flex flex-wrap items-center gap-2 rounded-lg px-2 py-3 hover:bg-muted/60">
                 {hasChildren ? (
                     <button
                         type="button"
@@ -49,7 +37,7 @@ function TreeNode({
                 )}
                 <Link
                     href={show(node.id)}
-                    className="flex min-w-0 flex-1 items-center justify-between gap-3"
+                    className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-3"
                     prefetch
                 >
                     <span className="truncate font-medium">
@@ -60,12 +48,12 @@ function TreeNode({
                     </span>
                     <span className="flex items-center gap-2 text-xs text-muted-foreground">
                         <span>{node.active_members_count} members</span>
-                        <StatusBadge status={node.status} />
+                        <StatusLabel status={node.status} />
                     </span>
                 </Link>
             </div>
             {hasChildren && open && (
-                <ul className="ml-4 border-l pl-2">
+                <ul className="ml-3 border-l border-primary/20 pl-2 sm:ml-5">
                     {node.children.map((child) => (
                         <TreeNode
                             key={child.id}

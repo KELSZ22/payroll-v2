@@ -8,10 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AccessControlNav } from '@/features/access-control/components/access-control-nav';
 import { PermissionCheckboxes } from '@/features/access-control/components/permission-checkboxes';
-import {
-    destroy,
-    update,
-} from '@/routes/access-control/roles';
+import { destroy, update } from '@/routes/access-control/roles';
 import { sync } from '@/routes/access-control/roles/permissions';
 import type { AccessControlRole, PermissionGroups } from '@/types';
 
@@ -37,18 +34,23 @@ export default function EditRole({
     return (
         <>
             <Head title={role.name} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <div className="flex items-center gap-2">
                     <Heading
                         title={role.name}
                         description="Update the role name and permission grants."
                     />
-                    {role.is_system && <Badge variant="secondary">System</Badge>}
+                    {role.is_system && (
+                        <Badge variant="secondary">System</Badge>
+                    )}
                 </div>
                 <AccessControlNav />
 
                 {can.update && (
-                    <Form {...update.form(role.id)} className="max-w-md space-y-4">
+                    <Form
+                        {...update.form(role.id)}
+                        className="max-w-md space-y-4"
+                    >
                         {({ errors, processing }) => (
                             <>
                                 <div className="grid gap-2">
@@ -69,10 +71,7 @@ export default function EditRole({
                     </Form>
                 )}
 
-                <Form
-                    {...sync.form(role.id)}
-                    className="space-y-4"
-                >
+                <Form {...sync.form(role.id)} className="space-y-4">
                     {({ errors, processing }) => (
                         <>
                             {permissions.map((permission) => (

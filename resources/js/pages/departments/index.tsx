@@ -1,6 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import Heading from '@/components/heading';
-import { Badge } from '@/components/ui/badge';
+import { StatusLabel } from '@/components/status-label';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { DepartmentTree } from '@/features/departments/components/department-tree';
@@ -19,8 +19,8 @@ export default function DepartmentsIndex({ tree, departments, can }: Props) {
     return (
         <>
             <Head title="Departments" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
-                <div className="flex items-start justify-between gap-4">
+            <div className="workspace-page">
+                <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title="Departments"
                         description="Review the company hierarchy, membership, and department status."
@@ -32,7 +32,7 @@ export default function DepartmentsIndex({ tree, departments, can }: Props) {
                     )}
                 </div>
 
-                <div className="grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+                <div className="grid gap-4 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                     <Card>
                         <CardHeader>
                             <CardTitle>Hierarchy</CardTitle>
@@ -55,7 +55,7 @@ export default function DepartmentsIndex({ tree, departments, can }: Props) {
                                 departments.map((department) => (
                                     <div
                                         key={department.id}
-                                        className="flex items-center justify-between gap-3 border-b pb-3 last:border-0"
+                                        className="record-list-item"
                                     >
                                         <div>
                                             <p className="font-medium">
@@ -69,12 +69,9 @@ export default function DepartmentsIndex({ tree, departments, can }: Props) {
                                             </p>
                                         </div>
                                         <div className="flex items-center gap-2">
-                                            <Badge
-                                                variant="outline"
-                                                className="capitalize"
-                                            >
-                                                {department.status}
-                                            </Badge>
+                                            <StatusLabel
+                                                status={department.status}
+                                            />
                                             <Button
                                                 variant="outline"
                                                 size="sm"

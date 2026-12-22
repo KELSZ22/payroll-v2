@@ -24,7 +24,7 @@ export default function CreateRole({
     return (
         <>
             <Head title="Create role" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Create role"
                     description="Grant only the permissions you are authorized to delegate."

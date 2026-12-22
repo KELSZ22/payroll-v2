@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { RecordTable } from '@/components/record-table';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -52,7 +53,7 @@ export default function ShowEmployee({
     return (
         <>
             <Head title={employee.full_name} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                     <Heading
                         title={employee.full_name}
@@ -93,7 +94,7 @@ export default function ShowEmployee({
                     </div>
                 </div>
                 <section
-                    className="grid gap-4 rounded-lg border p-5 sm:grid-cols-3"
+                    className="editor-panel grid gap-4 sm:grid-cols-3"
                     aria-label="Employee profile"
                 >
                     <div>
@@ -129,7 +130,7 @@ export default function ShowEmployee({
                         active. Future assignments take effect on their start
                         date.
                     </p>
-                    <div className="overflow-x-auto rounded-lg border">
+                    <RecordTable>
                         <table className="w-full text-left text-sm">
                             <thead className="bg-muted/50">
                                 <tr>
@@ -163,11 +164,11 @@ export default function ShowEmployee({
                                 No department assignments available.
                             </p>
                         )}
-                    </div>
+                    </RecordTable>
                 </section>
                 <div className="grid items-start gap-6 lg:grid-cols-2">
                     {can.update && employee.status === 'active' && (
-                        <section className="rounded-lg border p-5">
+                        <section className="editor-panel">
                             <h2 className="mb-4 text-lg font-semibold">
                                 Add department assignment
                             </h2>
@@ -269,7 +270,7 @@ export default function ShowEmployee({
                         </section>
                     )}
                     {can.transfer && (
-                        <section className="rounded-lg border p-5">
+                        <section className="editor-panel">
                             <h2 className="mb-4 text-lg font-semibold">
                                 Transfer employee
                             </h2>

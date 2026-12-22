@@ -259,7 +259,10 @@ export function WorkflowForm({
         >
             {({ errors, processing }) => (
                 <>
-                    <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
+                    <div className="form-sheet grid gap-4 sm:grid-cols-2">
+                        <h2 className="text-base font-semibold sm:col-span-2">
+                            Workflow details
+                        </h2>
                         <div className="grid gap-2">
                             <Label htmlFor="workflow-name">Name</Label>
                             <Input
@@ -487,7 +490,7 @@ export function WorkflowForm({
                     </section>
                     {step && (
                         <section
-                            className="grid gap-5 rounded-xl border p-5"
+                            className="grid gap-5 rounded-xl border bg-card p-5"
                             aria-label={`Edit stage ${selected + 1}`}
                         >
                             <div className="flex justify-between gap-3">

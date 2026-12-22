@@ -10,7 +10,7 @@ export default function EditEmployee({ employee }: Props) {
     return (
         <>
             <Head title={`Edit ${employee.full_name}`} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={`Edit ${employee.full_name}`}
                     description="Update employment details and record the reason for the change."

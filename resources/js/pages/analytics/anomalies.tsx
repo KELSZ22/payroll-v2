@@ -31,7 +31,7 @@ export default function Anomalies({ run, scans, rules, canReview }: Props) {
     return (
         <>
             <Head title={`Anomaly checks · ${run.name}`} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={`Anomaly checks · ${run.name}`}
                     description="Explainable payroll review prompts. Findings and review notes are saved with each scan."
@@ -40,7 +40,7 @@ export default function Anomalies({ run, scans, rules, canReview }: Props) {
                 <Link className="w-fit text-sm underline" href={replay(run.id)}>
                     Inspect saved calculations
                 </Link>
-                <section className="grid gap-2 rounded-lg border p-5 text-sm">
+                <section className="editor-panel grid gap-2 text-sm">
                     <h2 className="font-semibold">Review rules</h2>
                     <p>
                         Overtime above {rules.overtime_share_percent}% of paid
@@ -68,10 +68,7 @@ export default function Anomalies({ run, scans, rules, canReview }: Props) {
                     </Form>
                 )}
                 {scans.data.map((scan) => (
-                    <section
-                        key={scan.id}
-                        className="grid gap-4 rounded-lg border p-5"
-                    >
+                    <section key={scan.id} className="editor-panel grid gap-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <h2 className="font-semibold">
                                 Scan #{scan.id} ·{' '}

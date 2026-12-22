@@ -14,7 +14,7 @@ export default function PendingApprovals({ requests }: Props) {
     return (
         <>
             <Head title="Pending approvals" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Pending approvals"
                     description="Review requests currently assigned to you."

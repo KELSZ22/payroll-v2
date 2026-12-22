@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Badge } from '@/components/ui/badge';
+import { StatusLabel } from '@/components/status-label';
 import { Button } from '@/components/ui/button';
 import { show } from '@/routes/approvals';
 import type { ApprovalListItem } from '@/types';
@@ -17,10 +17,7 @@ export function ApprovalRequestList({ requests, emptyMessage }: Props) {
     return (
         <div className="space-y-3">
             {requests.map((approvalRequest) => (
-                <div
-                    key={approvalRequest.id}
-                    className="flex items-center justify-between gap-3 border-b pb-3 last:border-0"
-                >
+                <div key={approvalRequest.id} className="record-list-item">
                     <div>
                         <p className="font-medium">{approvalRequest.title}</p>
                         <p className="text-sm text-muted-foreground">
@@ -34,9 +31,7 @@ export function ApprovalRequestList({ requests, emptyMessage }: Props) {
                         </p>
                     </div>
                     <div className="flex items-center gap-2">
-                        <Badge variant="outline" className="capitalize">
-                            {approvalRequest.status}
-                        </Badge>
+                        <StatusLabel status={approvalRequest.status} />
                         <Button variant="outline" size="sm" asChild>
                             <Link href={show(approvalRequest.id)}>Open</Link>
                         </Button>

@@ -1,4 +1,5 @@
 import { Form, Head } from '@inertiajs/react';
+import { RecordTable } from '@/components/record-table';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
@@ -39,16 +40,13 @@ export default function PayrollAnalytics({
     return (
         <>
             <Head title="Payroll analytics" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Department payroll analytics"
                     description="Released payroll grouped by department and currency. Dates refer to the pay-period end date."
                 />
                 <AnalyticsNav />
-                <Form
-                    {...index.form()}
-                    className="grid items-end gap-3 sm:grid-cols-4"
-                >
+                <Form {...index.form()} className="filter-bar">
                     {({ errors, processing }) => (
                         <>
                             <PayrollField
@@ -108,14 +106,11 @@ export default function PayrollAnalytics({
                 </Form>
                 <div className="grid gap-4 lg:grid-cols-2">
                     {analytics.totals.map((total) => (
-                        <section
-                            className="rounded-lg border p-5"
-                            key={total.currency}
-                        >
+                        <section className="editor-panel" key={total.currency}>
                             <h2 className="font-semibold">
                                 {total.currency} · Released payroll
                             </h2>
-                            <dl className="mt-4 grid grid-cols-3 gap-3">
+                            <dl className="mt-5 grid gap-4 sm:grid-cols-3">
                                 {[
                                     ['Gross pay', total.gross_minor],
                                     ['Deductions', total.deductions_minor],
@@ -138,7 +133,7 @@ export default function PayrollAnalytics({
                     ))}
                 </div>
                 <PayrollTrend points={analytics.trends} />
-                <div className="overflow-x-auto rounded-lg border">
+                <RecordTable>
                     <table className="w-full text-left text-sm">
                         <thead className="bg-muted/50">
                             <tr>
@@ -166,16 +161,16 @@ export default function PayrollAnalytics({
                                     <td className="p-3">
                                         {row.runs} / {row.payslips}
                                     </td>
-                                    <td className="p-3">
+                                    <td className="p-3 text-right whitespace-nowrap">
                                         {money(row.gross_minor, row.currency)}
                                     </td>
-                                    <td className="p-3">
+                                    <td className="p-3 text-right whitespace-nowrap">
                                         {money(
                                             row.deductions_minor,
                                             row.currency,
                                         )}
                                     </td>
-                                    <td className="p-3">
+                                    <td className="p-3 text-right whitespace-nowrap">
                                         {money(row.net_minor, row.currency)}
                                     </td>
                                 </tr>
@@ -187,7 +182,7 @@ export default function PayrollAnalytics({
                             No released runs match the filters.
                         </p>
                     )}
-                </div>
+                </RecordTable>
                 <p className="text-sm text-muted-foreground">
                     {analytics.run_count} released runs. Currencies are kept
                     separate. Gross pay excludes employer costs that are not

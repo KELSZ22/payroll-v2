@@ -12,7 +12,7 @@ export default function CreateEmployee({
     return (
         <>
             <Head title="Create employee" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Create employee"
                     description="Add a profile and primary department assignment."

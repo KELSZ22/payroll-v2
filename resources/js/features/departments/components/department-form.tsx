@@ -48,7 +48,7 @@ export function DepartmentForm({
     );
 
     return (
-        <Form {...action} className="max-w-xl space-y-6">
+        <Form {...action} className="form-sheet max-w-xl space-y-6">
             {({ errors, processing }) => (
                 <>
                     <input

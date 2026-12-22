@@ -32,7 +32,7 @@ export default function Assignments({ users, roles, selectedUser }: Props) {
     return (
         <>
             <Head title="Role assignments" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Role assignments"
                     description="Assign roles without granting authority beyond your own."

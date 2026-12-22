@@ -33,7 +33,8 @@ export function PermissionCheckboxes({
                     <h3 className="text-sm font-medium capitalize">{group}</h3>
                     <div className="grid gap-2 md:grid-cols-2">
                         {permissions.map((permission) => {
-                            const canGrant = grantablePermissions.includes(permission);
+                            const canGrant =
+                                grantablePermissions.includes(permission);
                             const checked = selected.includes(permission);
 
                             return (
@@ -43,12 +44,16 @@ export function PermissionCheckboxes({
                                 >
                                     <Checkbox
                                         checked={checked}
-                                        disabled={disabled || (!canGrant && !checked)}
+                                        disabled={
+                                            disabled || (!canGrant && !checked)
+                                        }
                                         onCheckedChange={(value) =>
                                             toggle(permission, value === true)
                                         }
                                     />
-                                    <Label className="font-normal">{permission}</Label>
+                                    <Label className="font-normal">
+                                        {permission}
+                                    </Label>
                                 </label>
                             );
                         })}

@@ -14,7 +14,7 @@ export default function ApprovalHistory({ requests }: Props) {
     return (
         <>
             <Head title="Approval history" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Approval history"
                     description="Review completed requests in your access scope."

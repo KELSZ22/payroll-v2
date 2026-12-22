@@ -13,7 +13,7 @@ export default function CreateDepartment({ parents, statuses }: Props) {
     return (
         <>
             <Head title="Create department" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Create department"
                     description="Add a department to the company hierarchy."

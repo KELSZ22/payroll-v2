@@ -1,7 +1,4 @@
-import { Link } from '@inertiajs/react';
-import { Button } from '@/components/ui/button';
-import { useCurrentUrl } from '@/hooks/use-current-url';
-import { cn, toUrl } from '@/lib/utils';
+import { ModuleTabs } from '@/components/module-tabs';
 import { index as accessControlIndex } from '@/routes/access-control';
 import { index as assignmentsIndex } from '@/routes/access-control/assignments';
 import { index as permissionsIndex } from '@/routes/access-control/permissions';
@@ -17,26 +14,5 @@ const items = [
 ];
 
 export function AccessControlNav() {
-    const { isCurrentOrParentUrl } = useCurrentUrl();
-
-    return (
-        <nav
-            className="mb-6 flex flex-wrap gap-2"
-            aria-label="Access control"
-        >
-            {items.map((item) => (
-                <Button
-                    key={toUrl(item.href)}
-                    size="sm"
-                    variant="ghost"
-                    asChild
-                    className={cn({
-                        'bg-muted': isCurrentOrParentUrl(item.href),
-                    })}
-                >
-                    <Link href={item.href}>{item.title}</Link>
-                </Button>
-            ))}
-        </nav>
-    );
+    return <ModuleTabs label="Access control" items={items} />;
 }

@@ -21,7 +21,7 @@ export default function CreateApprovalWorkflow(props: Props) {
     return (
         <>
             <Head title="Create workflow" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Create workflow"
                     description="Draft the stages, approvers, conditions, and separation-of-duties rules."

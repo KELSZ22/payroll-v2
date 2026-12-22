@@ -1,4 +1,5 @@
 import { Form, Head, Link } from '@inertiajs/react';
+import { RecordTable } from '@/components/record-table';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
 import { Badge } from '@/components/ui/badge';
@@ -108,7 +109,7 @@ export default function ShowPayroll({
     return (
         <>
             <Head title={run.name} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={run.name}
                     description={`${run.department.name} · ${run.period_start.slice(0, 10)} – ${run.period_end.slice(0, 10)}`}
@@ -145,7 +146,7 @@ export default function ShowPayroll({
                         ['Deductions', run.deductions_minor],
                         ['Net pay', run.net_minor],
                     ].map(([label, amount]) => (
-                        <div key={label} className="rounded-lg border p-5">
+                        <div key={label} className="editor-panel">
                             <p className="text-sm text-muted-foreground">
                                 {label}
                             </p>
@@ -155,7 +156,7 @@ export default function ShowPayroll({
                         </div>
                     ))}
                 </div>
-                <section className="grid gap-3 rounded-lg border p-5">
+                <section className="editor-panel grid gap-3">
                     <h2 className="font-semibold">Calculation policy</h2>
                     <p className="text-sm text-muted-foreground">
                         Hourly pay uses approved daily minutes and the approved
@@ -174,7 +175,7 @@ export default function ShowPayroll({
                     </p>
                 </section>
                 {run.status === 'draft' && can.calculate && (
-                    <section className="rounded-lg border p-5">
+                    <section className="editor-panel">
                         <h2 className="mb-4 text-lg font-semibold">
                             Add an earning or deduction
                         </h2>
@@ -296,7 +297,7 @@ export default function ShowPayroll({
                             No additional earnings or deductions entered.
                         </p>
                     ) : (
-                        <div className="overflow-x-auto rounded-lg border">
+                        <RecordTable>
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-muted/50">
                                     <tr>
@@ -326,7 +327,7 @@ export default function ShowPayroll({
                                                 </p>
                                             </td>
                                             <td className="p-3">{item.kind}</td>
-                                            <td className="p-3">
+                                            <td className="p-3 text-right whitespace-nowrap">
                                                 {money(
                                                     item.amount_minor,
                                                     run.currency,
@@ -373,7 +374,7 @@ export default function ShowPayroll({
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </RecordTable>
                     )}
                 </section>
                 <section className="grid gap-3">
@@ -385,7 +386,7 @@ export default function ShowPayroll({
                             Calculate the run to see employee results.
                         </p>
                     ) : (
-                        <div className="overflow-x-auto rounded-lg border">
+                        <RecordTable>
                             <table className="w-full text-left text-sm">
                                 <thead className="bg-muted/50">
                                     <tr>
@@ -415,19 +416,19 @@ export default function ShowPayroll({
                                                     }
                                                 </p>
                                             </td>
-                                            <td className="p-3">
+                                            <td className="p-3 text-right whitespace-nowrap">
                                                 {money(
                                                     entry.gross_minor,
                                                     run.currency,
                                                 )}
                                             </td>
-                                            <td className="p-3">
+                                            <td className="p-3 text-right whitespace-nowrap">
                                                 {money(
                                                     entry.deductions_minor,
                                                     run.currency,
                                                 )}
                                             </td>
-                                            <td className="p-3">
+                                            <td className="p-3 text-right whitespace-nowrap">
                                                 {money(
                                                     entry.net_minor,
                                                     run.currency,
@@ -448,7 +449,7 @@ export default function ShowPayroll({
                                     ))}
                                 </tbody>
                             </table>
-                        </div>
+                        </RecordTable>
                     )}
                 </section>
                 {can.submit &&
@@ -457,7 +458,7 @@ export default function ShowPayroll({
                             run.approval_request?.status === 'rejected')) && (
                         <Form
                             {...submit.form(run.id)}
-                            className="grid gap-3 rounded-lg border p-5"
+                            className="editor-panel grid gap-3"
                         >
                             {({ errors, processing }) => (
                                 <>

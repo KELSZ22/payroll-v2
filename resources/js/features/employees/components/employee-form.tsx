@@ -27,7 +27,7 @@ export const selectClass =
 
 export function EmployeeForm({ action, employee, departments = [] }: Props) {
     return (
-        <Form {...action} className="grid max-w-3xl gap-6">
+        <Form {...action} className="form-sheet grid max-w-3xl gap-6">
             {({ errors, processing }) => (
                 <>
                     <div className="grid gap-5 sm:grid-cols-2">

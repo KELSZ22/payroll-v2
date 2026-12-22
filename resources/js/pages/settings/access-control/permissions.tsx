@@ -19,7 +19,7 @@ export default function PermissionMatrix({
     return (
         <>
             <Head title="Permission matrix" />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title="Permission matrix"
                     description="Review which roles currently hold each permission."

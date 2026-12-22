@@ -22,7 +22,7 @@ export function PayrollTrend({ points }: { points: Point[] }) {
                 );
                 return (
                     <figure
-                        className="grid gap-4 rounded-lg border p-5"
+                        className="grid gap-4 rounded-xl border bg-card p-5"
                         key={currency}
                     >
                         <figcaption className="font-semibold">

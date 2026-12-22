@@ -18,7 +18,7 @@ export default function EditDepartment({
     return (
         <>
             <Head title={`Edit ${department.name}`} />
-            <div className="flex flex-1 flex-col gap-6 p-4">
+            <div className="workspace-page">
                 <Heading
                     title={`Edit ${department.name}`}
                     description="Update department details, parent placement, and status."
