@@ -182,7 +182,7 @@
     }
 
     .record-table tbody tr {
-        @apply transition-colors hover:bg-accent/40 focus-within:bg-accent/40;
+        @apply transition-colors focus-within:bg-accent/40 hover:bg-accent/40;
     }
 
     .record-table :is(th, td):first-child {
